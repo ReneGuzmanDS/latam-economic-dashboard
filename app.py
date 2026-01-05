@@ -45,6 +45,23 @@ if not df.empty:
         st.write(df)
 else:
     st.error("Could not fetch data. Please try another indicator or country.")
+    
+
+    # --- Insights Section ---
+st.subheader("📊 Quick Insights")
+latest_val = df['Value'].iloc[-1]
+prev_val = df['Value'].iloc[-2]
+delta = latest_val - prev_val
+
+col1, col2 = st.columns(2)
+col1.metric(label=f"Latest {selected_indicator_name}", 
+            value=f"{latest_val:.2f}", 
+            delta=f"{delta:.2f}")
+
+if delta > 0:
+    st.write(f"📈 The {selected_indicator_name} for {selected_country_name} is currently **trending upward** compared to the previous year.")
+else:
+    st.write(f"📉 The {selected_indicator_name} for {selected_country_name} has **decreased** relative to the previous year.")
 
     # --- Forecasting Section ---
 st.divider()
